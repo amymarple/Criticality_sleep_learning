@@ -23,9 +23,25 @@ seconds.
 | [`Previous_Rv1/behavior/`](Previous_Rv1/behavior) | The same behaviour figures as the revision. |
 | [`methods/`](methods) | The code of the criticality measures, shared by all folders: d2 (Sooter et al. 2024, with its error bar), the branching ratio (MR estimator of Wilting and Priesemann 2018) and neuronal avalanches. |
 
-One environment serves the whole repository: `conda env create -f environment.yml`, then `pip install -e methods`
-and `python methods/criticality/get_wiltingpriesemann.py` (the branching-ratio estimator, from its authors) for the
-analysis code.
+## System requirements
+
+Tested on Windows 11 with Python 3.11.13 (numpy 1.26.4, scipy 1.16.2, pandas 2.3.2, matplotlib 3.10.6; all packages in
+[`environment.yml`](environment.yml)) and MATLAB R2021b. MATLAB is needed only to compute d2 from the recordings. No
+non-standard hardware is required.
+
+## Installation
+
+```
+conda env create -f environment.yml
+conda activate criticality
+pip install -e methods
+python methods/criticality/get_wiltingpriesemann.py
+```
+
+The last two lines install the analysis code (the branching-ratio estimator comes from its authors). Installation
+takes about INSTALL_MIN minutes on a standard desktop computer.
+
+## Layout
 
 Every figure folder has the same layout:
 
@@ -38,3 +54,7 @@ Every figure folder has the same layout:
 
 In the revision, notebook names follow the figures: `FigS<N>` is Extended Data Fig. N. The analysis scripts read the
 recordings at their paths on the lab servers; the figure notebooks need only the tables in `csv/`.
+
+## License
+
+MIT, see [LICENSE](LICENSE). Third-party code keeps its own license, listed there.
