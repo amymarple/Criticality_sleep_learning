@@ -39,7 +39,7 @@ python methods/criticality/get_wiltingpriesemann.py
 ```
 
 The last two lines install the analysis code (the branching-ratio estimator comes from its authors). Installation
-takes about INSTALL_MIN minutes on a standard desktop computer.
+takes about 10 minutes on a standard desktop computer.
 
 ## Layout
 
